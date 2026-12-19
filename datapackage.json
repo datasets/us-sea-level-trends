@@ -1,7 +1,7 @@
 {
   "name": "us-sea-level-trends",
   "title": "Sea Level Trends at US Tide Gauges (NOAA)",
-  "description": "Sea level is rising at 125 of 144 long-running US tide gauges, typically by about 3 mm a year, and fastest on the Gulf coast, where the land is sinking: 9 mm a year at Grand Isle, Louisiana. It is falling only in Alaska and the Pacific Northwest, where the land is rising. NOAA's relative sea level trend for every US tide gauge with a long enough record, with its period, uncertainty and any earthquake that shifted it. Updated annually.",
+  "description": "Sea level is rising at 125 of 144 long-running US tide gauges, typically by about 3 mm a year, and fastest on the Gulf coast, where the land is sinking: 9 mm a year at Grand Isle, Louisiana. It is falling only in Alaska and on the Pacific coast from northern California northwards, where the land is rising. NOAA's relative sea level trend for every US tide gauge with a long enough record, with its period, uncertainty and any earthquake that shifted it. Updated annually.",
   "licenses": [
     {
       "name": "US-PD",
@@ -70,7 +70,7 @@
           {
             "name": "trend_mm_per_year",
             "type": "number",
-            "description": "Linear trend in monthly mean sea level relative to the land, millimetres per year (converted from NOAA's inches per decade)."
+            "description": "Linear trend in monthly mean sea level relative to the land, millimetres per year."
           },
           {
             "name": "trend_ci95_mm_per_year",
@@ -80,7 +80,7 @@
           {
             "name": "earlier_trend_mm_per_year",
             "type": "number",
-            "description": "Where an earthquake shifted the land, the trend before the event, mm per year; blank otherwise."
+            "description": "Where an earthquake or a datum shift broke the record, the trend before the break, mm per year; blank otherwise."
           },
           {
             "name": "earlier_first_month",
@@ -104,7 +104,7 @@
   "views": [
     {
       "name": "by-latitude",
-      "title": "Sea level is rising at most US tide gauges and falling only in Alaska and the Pacific Northwest",
+      "title": "Sea level is rising at most US tide gauges and falling only in Alaska and the far north-west",
       "description": "Relative sea level trend at each US tide gauge, millimetres per year, against the gauge's latitude (NOAA). Negative values mean sea level is falling relative to the land.",
       "resources": [
         "sea-level-trends"

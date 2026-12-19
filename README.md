@@ -1,4 +1,4 @@
-Sea level is rising at 125 of 144 long-running US tide gauges, typically by about 3 millimetres a year, roughly a foot a century. It is rising fastest on the Gulf coast, where the land itself is sinking: by 9 mm a year at Grand Isle, Louisiana, and over 6 mm at Galveston, Texas. It is falling only in Alaska and the Pacific Northwest, where the land is rising: by 18 mm a year at Skagway, Alaska. This dataset gives NOAA's relative sea level trend for every US tide gauge with a long enough record, with the period it covers, its uncertainty and any earthquake that shifted it.
+Sea level is rising at 125 of 144 long-running US tide gauges, typically by about 3 millimetres a year, roughly a foot a century. It is rising fastest on the Gulf coast, where the land itself is sinking: by 9 mm a year at Grand Isle, Louisiana, and over 6 mm at Galveston, Texas. It is falling only in Alaska and on the Pacific coast from northern California northwards, where the land is rising: by 18 mm a year at Skagway, Alaska. This dataset gives NOAA's relative sea level trend for every US tide gauge with a long enough record, with the period it covers, its uncertainty and any earthquake that shifted it.
 
 ## What stands out
 
@@ -10,7 +10,7 @@ Sea level is rising at 125 of 144 long-running US tide gauges, typically by abou
 
 - `data/sea-level-trends.csv`: one row per tide gauge: station number and name, location, the months the trend covers, the trend in millimetres per year with NOAA's uncertainty, the earlier trend where an earthquake broke the record, and any events NOAA notes.
 
-These are relative trends: they measure the sea against the land at each gauge, so they combine the rise of the ocean with the land sinking (as on the Gulf coast, from sediment compaction and the extraction of oil, gas and water) or rising (as in Alaska, where land rebounds after glaciers melt). NOAA fits a straight line to monthly means after removing the seasonal cycle; a straight line does not show whether the rise is speeding up. The trends cover different periods, from 16 years to nearly 170, so compare them with care. NOAA reports the trends in inches per decade; they are converted here.
+These are relative trends: they measure the sea against the land at each gauge, so they combine the rise of the ocean with the land sinking (as on the Gulf coast, from sediment compaction and the extraction of oil, gas and water) or rising (as in Alaska, where land rebounds after glaciers melt). NOAA fits a straight line to monthly means after removing the seasonal cycle; a straight line does not show whether the rise is speeding up. The trends cover different periods, from 16 years to 170, so compare them with care.
 
 ## Source and licence
 

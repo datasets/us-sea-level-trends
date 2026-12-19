@@ -1,7 +1,7 @@
 """Build NOAA's relative sea level trends for US tide gauges from the CO-OPS sea level trends service:
 https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/sealvltrends.json?affil=US&units=metric
-The service sometimes returns a single station, so the build retries until the list is complete. Trends come in
-inches per decade and are converted to millimetres per year (x 2.54). Writes data/sea-level-trends.csv.
+The service sometimes returns a single station, so the build retries until the list is complete. Trends are kept in
+millimetres per year (inches per decade, if the service returns those, are converted x 2.54). Writes data/sea-level-trends.csv.
 Standard library only. Run: python3 scripts/build.py
 """
 import csv
@@ -30,18 +30,18 @@ def month(s):
     return datetime.strptime(s, "%m/%d/%Y").strftime("%Y-%m") if s else ""
 
 
-def mm(v):
-    return "" if v is None else f"{v * 2.54:.2f}"  # inches per decade -> mm per year
+def mm(v, factor):
+    return "" if v is None else f"{v * factor:.2f}"
 
 
 def main():
     rows = []
     for s in fetch():
-        assert s["trendUnits"] == "inches/decade", s["trendUnits"]
+        factor = {"mm/yr": 1.0, "inches/decade": 2.54}[s["trendUnits"]]
         events = "; ".join(f"{e['eventType']} {month(e['startDate'])}" for e in s["events"])
         rows.append([s["stationId"], s["stationName"], f"{s['latitude']:.5f}", f"{s['longitude']:.5f}",
-                     month(s["startDate"]), month(s["endDate"]), mm(s["trend"]), mm(s["trendError"]),
-                     mm(s["trend0"]), month(s["startDate0"]), month(s["endDate0"]), events])
+                     month(s["startDate"]), month(s["endDate"]), mm(s["trend"], factor), mm(s["trendError"], factor),
+                     mm(s["trend0"], factor), month(s["startDate0"]), month(s["endDate0"]), events])
     rows.sort(key=lambda r: r[0])
     assert len({r[0] for r in rows}) == len(rows)
     with open(ROOT / "data" / "sea-level-trends.csv", "w", newline="") as f:

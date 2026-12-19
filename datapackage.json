@@ -131,7 +131,11 @@
           {
             "mark": {
               "type": "rule",
-              "color": "#9ca3af"
+              "color": "#8b929d",
+              "strokeDash": [
+                4,
+                4
+              ]
             },
             "encoding": {
               "x": {
@@ -173,8 +177,8 @@
                     "Falling"
                   ],
                   "range": [
-                    "#c2410c",
-                    "#0f766e"
+                    "#111827",
+                    "#8b929d"
                   ]
                 }
               },

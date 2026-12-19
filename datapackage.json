@@ -1,0 +1,203 @@
+{
+  "name": "us-sea-level-trends",
+  "title": "Sea Level Trends at US Tide Gauges (NOAA)",
+  "description": "Sea level is rising at 125 of 144 long-running US tide gauges, typically by about 3 mm a year, and fastest on the Gulf coast, where the land is sinking: 9 mm a year at Grand Isle, Louisiana. It is falling only in Alaska and the Pacific Northwest, where the land is rising. NOAA's relative sea level trend for every US tide gauge with a long enough record, with its period, uncertainty and any earthquake that shifted it. Updated annually.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://tidesandcurrents.noaa.gov/disclaimers.html",
+      "title": "Public domain: a work of the US federal government (NOAA Center for Operational Oceanographic Products and Services)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA Tides and Currents (CO-OPS), Relative Sea Level Trends",
+      "path": "https://tidesandcurrents.noaa.gov/sltrends/"
+    },
+    {
+      "title": "CO-OPS sea level trends API",
+      "path": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/sealvltrends.json?affil=US&units=metric"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "sea-level-trends",
+      "path": "data/sea-level-trends.csv",
+      "title": "Relative sea level trend at each US tide gauge",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "station_id"
+        ],
+        "fields": [
+          {
+            "name": "station_id",
+            "type": "string",
+            "description": "NOAA station number."
+          },
+          {
+            "name": "station",
+            "type": "string",
+            "description": "Station name."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude, degrees."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude, degrees (west negative)."
+          },
+          {
+            "name": "first_month",
+            "type": "string",
+            "description": "First month of the record used for the trend, YYYY-MM."
+          },
+          {
+            "name": "last_month",
+            "type": "string",
+            "description": "Last month used, YYYY-MM."
+          },
+          {
+            "name": "trend_mm_per_year",
+            "type": "number",
+            "description": "Linear trend in monthly mean sea level relative to the land, millimetres per year (converted from NOAA's inches per decade)."
+          },
+          {
+            "name": "trend_ci95_mm_per_year",
+            "type": "number",
+            "description": "Uncertainty of the trend as NOAA reports it (95% confidence interval, plus or minus), mm per year."
+          },
+          {
+            "name": "earlier_trend_mm_per_year",
+            "type": "number",
+            "description": "Where an earthquake shifted the land, the trend before the event, mm per year; blank otherwise."
+          },
+          {
+            "name": "earlier_first_month",
+            "type": "string",
+            "description": "First month of the earlier trend."
+          },
+          {
+            "name": "earlier_last_month",
+            "type": "string",
+            "description": "Last month of the earlier trend."
+          },
+          {
+            "name": "events",
+            "type": "string",
+            "description": "Events that NOAA notes in the record, such as earthquakes, with their month."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "by-latitude",
+      "title": "Sea level is rising at most US tide gauges and falling only in Alaska and the Pacific Northwest",
+      "description": "Relative sea level trend at each US tide gauge, millimetres per year, against the gauge's latitude (NOAA). Negative values mean sea level is falling relative to the land.",
+      "resources": [
+        "sea-level-trends"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.trend_mm_per_year)",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.latitude)",
+            "as": "lat"
+          },
+          {
+            "calculate": "datum.t < 0 ? 'Falling' : 'Rising'",
+            "as": "Direction"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#9ca3af"
+            },
+            "encoding": {
+              "x": {
+                "datum": 0
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 40
+            },
+            "encoding": {
+              "x": {
+                "field": "t",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Sea level trend (mm per year)"
+                }
+              },
+              "y": {
+                "field": "lat",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false
+                },
+                "axis": {
+                  "title": "Latitude (degrees)"
+                }
+              },
+              "color": {
+                "field": "Direction",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Rising",
+                    "Falling"
+                  ],
+                  "range": [
+                    "#c2410c",
+                    "#0f766e"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "station",
+                  "title": "Station"
+                },
+                {
+                  "field": "t",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "mm per year"
+                },
+                {
+                  "field": "first_month",
+                  "title": "Since"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

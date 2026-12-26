@@ -1,7 +1,7 @@
 {
   "name": "us-sea-level-trends",
   "title": "Sea Level Trends at US Tide Gauges (NOAA)",
-  "description": "Sea level is rising at 125 of 144 long-running US tide gauges, typically by about 3 mm a year, and fastest on the Gulf coast, where the land is sinking: 9 mm a year at Grand Isle, Louisiana. It is falling only in Alaska and on the Pacific coast from northern California northwards, where the land is rising. NOAA's relative sea level trend for every US tide gauge with a long enough record, with its period, uncertainty and any earthquake that shifted it. Updated annually.",
+  "description": "Sea level is rising at 125 of 144 long-running US tide gauges, typically by about 3 mm a year, and on the mainland fastest on the Gulf coast, where the land is sinking: 12 mm a year at Eagle Point, Texas, and 9 mm at Grand Isle, Louisiana. It is falling only in Alaska and on the Pacific coast from northern California northwards, where the land is rising. NOAA's relative sea level trend for every US tide gauge with a long enough record, with its period, uncertainty and any earthquake that shifted it. Updated annually.",
   "licenses": [
     {
       "name": "US-PD",
